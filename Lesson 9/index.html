@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Responsive Web Design</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+
+  <body>
+    <!-- TOP NAV -->
+    <header class="site-header">
+      <nav class="nav--top">
+        <button class="hamburger__button" aria-label="Open menu">
+          <img src="./assets/icons/hamburger.svg" alt="hamburger menu" />
+        </button>
+
+        <a href="#" class="nav__logo" aria-label="Travlog Home">
+          <img src="./assets/logo.svg" alt="Travlog logo" />
+        </a>
+
+        <ul class="nav__list gap-64" id="nav-pages">
+          <li><a class="nav__link" href="#">Home</a></li>
+          <li><a class="nav__link" href="#">Discover</a></li>
+          <li><a class="nav__link" href="#">Special Deals</a></li>
+          <li><a class="nav__link" href="#">Contact</a></li>
+        </ul>
+
+        <ul class="nav__list gap-16" id="nav-signup-buttons">
+          <li><a class="nav__link" href="#">Log In</a></li>
+          <li>
+            <a class="btn btn--primary btn--nav" href="#">Sign Up</a>
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- MAIN -->
+    <main class="container">
+      <section class="hero">
+        <div class="hero__content">
+          <span class="hero__badge"> Explore the world! </span>
+
+          <h1 class="hero__title">
+            Travel <span class="hero__title--accent">top destination</span>
+            of the world
+          </h1>
+
+          <p class="hero__desc">
+            We always make our customer happy by providing as many choices as
+            possible
+          </p>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="#">Get Started</a>
+            <a class="btn btn--ghost" href="#">Watch Demo</a>
+          </div>
+        </div>
+
+        <picture class="hero__media">
+          <source srcset="./assets/hero_lg.webp" media="(min-width: 768px)" />
+          <source
+            srcset="./assets/hero_xs.webp"
+            media="(max-width: 767.98px)"
+          />
+          <img src="./assets/hero_lg.webp" alt="travel collage" />
+        </picture>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,315 @@
+/* =========================
+   RESET + VARIABLES
+========================= */
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --Primary: #5d50c6;
+  --Secondary: #f85e9f;
+  --Base: #ffffff;
+
+  --Text: #191825;
+  --TextMuted: rgba(25, 24, 37, 0.65);
+  --Border: rgba(25, 24, 37, 0.12);
+
+  --max-content: 1184px;
+
+  --md: 768px;
+  --lg: 1024px;
+}
+
+/* =========================
+   GLOBAL
+========================= */
+body {
+  margin: 0;
+  padding: 0 16px;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: var(--Text);
+  background: var(--Base);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  display: inline-block;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.container {
+  max-width: var(--max-content);
+  margin: 0 auto;
+}
+
+/* helper gaps */
+.gap-64 {
+  gap: 64px;
+}
+.gap-16 {
+  gap: 16px;
+}
+
+/* =========================
+   NAVBAR (Mobile First)
+========================= */
+.site-header {
+  /* sadece görsel olarak nefes */
+  padding: 20px 0;
+}
+
+.nav--top {
+  max-width: var(--max-content);
+  margin: 0 auto;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  /* mobilde figmadaki gibi hamburger sağda dursun diye */
+  flex-direction: row-reverse;
+}
+
+.hamburger__button {
+  border: 0;
+  background: transparent;
+  padding: 10px;
+  cursor: pointer;
+}
+
+.nav__logo img {
+  height: 32px;
+  width: auto;
+}
+
+.nav__list {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+/* mobilde menüler kapalı */
+#nav-pages,
+#nav-signup-buttons {
+  display: none;
+}
+
+.nav__link {
+  font-size: 14px;
+  color: rgba(25, 24, 37, 0.85);
+}
+
+/* =========================
+   BUTTONS
+========================= */
+.btn {
+  padding: 12px 18px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.btn--primary {
+  background: var(--Primary);
+  color: #fff;
+  box-shadow: 0 12px 24px rgba(93, 80, 198, 0.24);
+}
+
+.btn--ghost {
+  background: #fff;
+  border: 1px solid var(--Border);
+}
+
+.btn--nav {
+  padding: 10px 16px;
+}
+
+/* =========================
+   HERO (Mobile First)
+========================= */
+.hero {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 28px;
+
+  padding: 16px 0 56px;
+  align-items: center;
+}
+
+.hero__content {
+  text-align: center;
+  max-width: 560px;
+}
+
+.hero__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-weight: 700;
+  color: var(--Secondary);
+  background: rgba(248, 94, 159, 0.08);
+}
+
+.hero__title {
+  margin: 16px 0 12px;
+  font-size: 40px;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.hero__title--accent {
+  color: var(--Secondary);
+}
+
+.hero__desc {
+  margin: 0 0 20px;
+  color: var(--TextMuted);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.hero__actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hero__media {
+  width: 100%;
+  max-width: 560px;
+}
+
+/* =========================
+   TABLET (768 - 1023.98)
+========================= */
+@media all and (min-width: 768px) and (max-width: 1023.98px) {
+  /* navbar */
+  .nav--top {
+    flex-direction: row;
+  }
+
+  #nav-signup-buttons {
+    display: flex;
+    align-items: center;
+  }
+
+  #nav-signup-buttons li {
+    display: flex;
+    align-items: center;
+  }
+
+  /* hero */
+  .hero {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    padding: 40px 0 72px;
+  }
+
+  .hero__content {
+    text-align: left;
+    max-width: 520px;
+  }
+
+  .hero__actions {
+    justify-content: flex-start;
+  }
+
+  .hero__title {
+    font-size: 48px;
+  }
+
+  .hero__media {
+    max-width: 420px;
+  }
+}
+
+/* =========================
+   DESKTOP (>= 1024)
+========================= */
+@media all and (min-width: 1024px) {
+  .hamburger__button {
+    display: none;
+  }
+}
+
+  #nav-signup-buttons,
+  #nav-pages {
+    display: flex;
+  }
+
+  .nav--top {
+    flex-direction: row;
+  }
+
+  .hero {
+    flex-direction: row;
+  }
+
+
+  /* ✅ DESKTOP H1 */
+  .hero__title {
+    font-size: 69px;
+    line-height: 120%;
+    font-weight: 700; /* Bold */
+  }
+
+
+  
+
+  .nav--top {
+    flex-direction: row;
+  }
+
+  #nav-pages,
+  #nav-signup-buttons {
+    display: flex;
+    align-items: center;
+  }
+
+  #nav-pages {
+    /* ortada daha hoş dursun */
+    justify-content: center;
+  }
+
+  /* hero */
+  .hero {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 56px;
+    padding: 56px 0 96px;
+  }
+
+  .hero__content {
+    text-align: left;
+    max-width: 560px;
+  }
+
+  .hero__actions {
+    justify-content: flex-start;
+  }
+
+  .hero__title {
+  font-family: "Circular Std", sans-serif;
+  font-size: 40px;        /* mobil */
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0;
+  color: var(--Text);
+  }
+
+  .hero__media {
+    max-width: 620px;
+  }
+
